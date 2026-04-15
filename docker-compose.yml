@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    # image: taotoxicboy/thaijo:dev
+    container_name: thaijo-api
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8505:8000"
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: thaijo-redis
+    ports:
+      - "6379:6379"
